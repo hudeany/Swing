@@ -51,6 +51,8 @@ import de.soderer.utilities.LangResources;
  * the navigation buttons (parent directory, new folder, view) are moved to the
  * right of the path field. A button (and the DELETE key) allows deleting an
  * empty folder, e.g. one created by mistake, after a confirmation.
+ * A file or directory dropped onto the path field (e.g. from the file manager)
+ * is navigated to like an entered path.
  */
 public class PathFieldFileChooser extends JFileChooser {
 	private static final long serialVersionUID = -3624598101370315247L;
@@ -109,6 +111,8 @@ public class PathFieldFileChooser extends JFileChooser {
 		super(currentDirectory);
 
 		pathField.addActionListener(e -> navigateToEnteredPath());
+		// A file or directory dropped from the file manager is shown and selected like an entered path
+		FileDropSupport.install(pathField, FileDropSupport.Accept.FILES_AND_DIRECTORIES, droppedFile -> navigateToEnteredPath());
 		addPropertyChangeListener(JFileChooser.DIRECTORY_CHANGED_PROPERTY, e -> updatePathField());
 		addPropertyChangeListener(JFileChooser.SELECTED_FILE_CHANGED_PROPERTY, e -> updatePathField());
 		updatePathField();
